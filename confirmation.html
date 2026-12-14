@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order Confirmation | The Hub</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site">
+    <a class="logo" href="index.html">The Hub</a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open or close the menu">
+    <label for="nav-toggle" class="hamburger"><span></span><span></span><span></span></label>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu / Order</a>
+      <a href="services.html">Services</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="btn primary" id="order-btn" href="menu.html#cart">Your Order</a>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">Order confirmation</p>
+      <h1 id="conf-title">Thanks for your order!</h1>
+      <p class="lead" id="conf-lead">Once you place an order, your confirmation shows up here.</p>
+    </section>
+
+    <div class="page" id="conf-empty" hidden>
+      <div class="panel">
+        <h3>No recent order found</h3>
+        <p>Start an order from the menu and come back here after checkout.</p>
+        <div><a class="btn primary" href="menu.html">Go to the menu →</a></div>
+      </div>
+    </div>
+
+    <div class="page two" id="conf-content">
+      <div class="grow stack">
+        <div class="panel" id="conf-details">
+          <div class="line"><h3>Order details</h3><p id="conf-number">Order #0000</p></div>
+          <table>
+            <tbody>
+              <tr><th scope="row">Name</th><td id="conf-name"></td></tr>
+              <tr><th scope="row">Contact</th><td id="conf-contact"></td></tr>
+              <tr><th scope="row" id="conf-fulfil-label">Pickup at</th><td id="conf-fulfil"></td></tr>
+              <tr id="conf-meet-row" hidden><th scope="row">Meet at</th><td id="conf-meet"></td></tr>
+              <tr><th scope="row">Time chosen</th><td id="conf-time"></td></tr>
+              <tr><th scope="row">ETA</th><td id="conf-eta"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel" id="conf-handoff" hidden>
+          <h3>Delivery hand-off</h3>
+          <div class="pass">
+            <p class="eyebrow">Show this to your driver</p>
+            <p class="pass-num" id="pass-num"></p>
+            <p id="pass-name"></p>
+            <p id="pass-where"></p>
+          </div>
+          <ol class="steps">
+            <li>Be at the spot above when your driver arrives.</li>
+            <li>Show this page on your phone.</li>
+            <li>Grab your food and head back inside.</li>
+          </ol>
+          <div class="alert alert-warning mb-0" role="note" id="wait-text"></div>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="index.html">Back to home</a>
+          <a class="btn secondary" href="menu.html">Order something else</a>
+        </div>
+      </div>
+      <aside class="side">
+        <div class="panel">
+          <div class="line"><h3>Your order</h3><p id="conf-count"></p></div>
+          <div class="stack" id="conf-lines"></div>
+          <div class="totals">
+            <div class="line"><span>Subtotal</span><span id="conf-sub">$0.00</span></div>
+            <div class="line"><span>Tax (9.25%)</span><span id="conf-tax">$0.00</span></div>
+            <div class="line total"><span>Total</span><span id="conf-total">$0.00</span></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="site">
+    <p class="fh logo a1">The Hub</p>
+    <address class="fi b1">
+      <strong>Trevecca Nazarene University</strong>
+      <span>333 Murfreesboro Pike<br>Nashville, TN 37210</span>
+      <span>(555) 123-4567</span>
+      <span>hello@thehub.example</span>
+    </address>
+    <h2 class="fh a2">Explore The Hub</h2>
+    <nav class="fi b2" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu / Order</a>
+      <a href="services.html">Services</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <h2 class="fh a3">Plan your visit</h2>
+    <div class="fi b3">
+      <span>Mon–Sat 8am–9pm</span>
+      <span>Sun 10am–6pm</span>
+      <a href="contact.html">Contact / Visit →</a>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="images/images.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
