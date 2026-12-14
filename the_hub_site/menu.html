@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu &amp; Ordering | The Hub</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site">
+    <a class="logo" href="index.html">The Hub</a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open or close the menu">
+    <label for="nav-toggle" class="hamburger"><span></span><span></span><span></span></label>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="menu.html" class="current">Menu / Order</a>
+      <a href="services.html">Services</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="btn primary" id="order-btn" href="#cart">Your Order</a>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">Browse → Customize → Review → Checkout</p>
+      <h1>Menu &amp; Ordering</h1>
+      <p class="lead">Find a dish, make it your own, and review your order.</p>
+    </section>
+
+    <div class="page two">
+      <div class="grow stack">
+        <form class="field" id="search-form" action="menu.html" method="GET">
+          <label for="q">Search menu</label>
+          <input type="text" id="q" name="q" placeholder="Search dishes or ingredients…">
+        <button type="submit" class="visually-hidden">Search</button></form>
+        <div class="chips">
+          <input type="radio" id="all-items" name="filter-type" value="All" checked class="chip-input">
+          <label for="all-items" class="chip">All</label>
+          <input type="radio" id="specific-item-category" name="filter-type" value="Item" class="chip-input">
+          <label for="specific-item-category" class="chip">Vegetarian</label>
+        </div>
+        <div class="line">
+          <h2>Menu</h2>
+          <p id="menu-count">3 items · V vegetarian / VG vegan</p>
+        </div>
+        <div class="row g-4 mt-0">
+          <div class="col-12 col-md-6">
+          <article class="item h-100" id="item1" data-name="Hub Burger" data-type="burger" data-price="11.5" data-veg="false">
+            <div class="det"><div class="ph"><img class="img-fluid" data-img="burger" src="images/placeholder.svg" alt="Photo of Hub Burger"></div><div class="stack"><h3>Hub Burger</h3><p>$11.50</p></div></div>
+            <p>Seasoned beef patty, cheddar, lettuce, tomato and house sauce on a toasted bun. Build it your way: patties, BBQ sauce, bacon and more.</p>
+            <p class="small">Contains (default build): wheat, dairy, egg, sesame.</p>
+            <a class="btn secondary full" href="#customize">Customize →</a>
+          </article>
+        </div>
+          <div class="col-12 col-md-6">
+          <article class="item h-100" id="item2" data-name="Garden Bowl (V)" data-type="bowl" data-price="9.75" data-veg="true">
+            <div class="det"><div class="ph"><img class="img-fluid" data-img="bowl" src="images/placeholder.svg" alt="Photo of Garden Bowl (V)"></div><div class="stack"><h3>Garden Bowl (V)</h3><p>$9.75</p></div></div>
+            <p>Roasted vegetables, quinoa and fresh greens with a lemon vinaigrette.</p>
+            <p class="small">Contains: sesame. Can be made vegan (VG).</p>
+            <a class="btn secondary full" href="#customize">Customize →</a>
+          </article>
+        </div>
+          <div class="col-12 col-md-6">
+          <article class="item h-100" id="item3" data-name="Loaded Fries (V)" data-type="fries" data-price="7.5" data-veg="true">
+            <div class="det"><div class="ph"><img class="img-fluid" data-img="fries" src="images/placeholder.svg" alt="Photo of Loaded Fries (V)"></div><div class="stack"><h3>Loaded Fries (V)</h3><p>$7.50</p></div></div>
+            <p>Crispy fries topped with cheese sauce and scallions. Add dips and extras.</p>
+            <p class="small">Contains: dairy.</p>
+            <a class="btn secondary full" href="#customize">Customize →</a>
+          </article>
+        </div>
+        </div>
+        <div class="alert alert-warning mt-3" role="alert" id="no-results" hidden>No dishes match your search. Try a different word or switch the filter back to All.</div>
+
+        <form class="panel" id="customize" action="menu.html#cart" method="GET">
+          <div class="line">
+            <div class="stack"><p class="eyebrow">Customization</p><h3 id="custom-name">Hub Burger</h3></div>
+            <p id="custom-each">$11.50 each</p>
+          </div>
+          <div class="build">
+            <div class="opts" id="opts"></div>
+            <aside class="allergy" aria-labelledby="allergy-title">
+              <p class="eyebrow">Allergens · demo info</p>
+              <h4 id="allergy-title">Allergen info</h4>
+              <ul class="small" id="allergy-list"></ul>
+              <p class="small" id="allergy-contains"></p>
+              <p class="small muted">Sample data for this class project. Ask the staff about real allergies.</p>
+            </aside>
+          </div>
+          <div class="field">
+            <label for="note">Special instructions (optional)</label>
+            <input type="text" id="note" name="note" placeholder="Add a preparation note…">
+          </div>
+          <div class="line">
+            <div class="qty"><label for="qty">Qty</label><input type="number" id="qty" name="qty" value="1" min="1" max="20" required></div>
+            <button class="btn primary" type="submit" id="add-btn">Add to order · $11.50</button>
+          </div>
+          <div class="alert alert-success mb-0" role="alert" id="add-msg" hidden></div>
+        </form>
+      </div>
+
+      <aside class="side" id="cart" aria-label="Your order">
+        <div class="panel">
+          <div class="line"><h3>Your order</h3><p id="cart-count">0 items</p></div>
+          <div class="chips">
+            <input type="radio" id="pickup" name="order-type" value="pickup" checked class="chip-input">
+            <label for="pickup" class="chip">Pickup</label>
+            <input type="radio" id="delivery" name="order-type" value="delivery" class="chip-input">
+            <label for="delivery" class="chip">Delivery</label>
+          </div>
+          <p class="small" id="cart-note">Pickup at The Hub<br>Choose a pickup time at checkout.</p>
+          <div class="stack" id="cart-lines">
+            <p class="small">Your order is empty. Pick a dish and add it to get started.</p>
+          </div>
+          <div class="totals">
+            <div class="line"><span>Subtotal</span><span id="cart-sub">$0.00</span></div>
+            <div class="line"><span>Tax (9.25%)</span><span id="cart-tax">$0.00</span></div>
+            <div class="line total"><span>Total</span><span id="cart-total">$0.00</span></div>
+          </div>
+          <a class="btn primary full disabled" id="checkout-link" href="checkout.html">Continue to checkout →</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <footer class="site">
+    <p class="fh logo a1">The Hub</p>
+    <address class="fi b1">
+      <strong>Trevecca Nazarene University</strong>
+      <span>333 Murfreesboro Pike<br>Nashville, TN 37210</span>
+      <span>(555) 123-4567</span>
+      <span>hello@thehub.example</span>
+    </address>
+    <h2 class="fh a2">Explore The Hub</h2>
+    <nav class="fi b2" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu / Order</a>
+      <a href="services.html">Services</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <h2 class="fh a3">Plan your visit</h2>
+    <div class="fi b3">
+      <span>Mon–Sat 8am–9pm</span>
+      <span>Sun 10am–6pm</span>
+      <a href="contact.html">Contact / Visit →</a>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="images/images.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

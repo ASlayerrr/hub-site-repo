@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout | The Hub</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site">
+    <a class="logo" href="index.html">The Hub</a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Open or close the menu">
+    <label for="nav-toggle" class="hamburger"><span></span><span></span><span></span></label>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu / Order</a>
+      <a href="services.html">Services</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <a class="btn primary" id="order-btn" href="menu.html#cart">Your Order</a>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">Menu / Order → Checkout</p>
+      <h1>One last look, then you’re set</h1>
+    </section>
+
+    <div class="page stack">
+      <ol class="line" style="justify-content: flex-start; gap: 28px;">
+        <li><a href="menu.html" style="color: var(--gray); text-decoration: none;">Menu &amp; order</a></li>
+        <li><strong>Checkout</strong></li>
+        <li>Confirmation</li>
+        <li><a href="menu.html#cart" style="color: var(--gray);">← Edit your order</a></li>
+      </ol>
+
+      <div class="two">
+        <form class="grow stack" id="checkout-form" action="confirmation.html" method="GET">
+          <fieldset class="panel">
+            <legend class="stack" style="padding: 0;"><h3><span style="font-size: 16px; font-weight: 400; color: var(--gray);">01</span> &nbsp;Your details</h3></legend>
+            <p>Checkout as a guest · <span class="red">*</span> Required</p>
+            <div class="field-row">
+              <div class="field"><label for="c-first">First name <span class="red">*</span></label><input type="text" id="c-first" name="first" placeholder="First name" required></div>
+              <div class="field"><label for="c-last">Last name <span class="red">*</span></label><input type="text" id="c-last" name="last" placeholder="Last name" required></div>
+            </div>
+            <div class="field"><label for="c-email">Email address <span class="red">*</span></label><input type="email" id="c-email" name="email" placeholder="you@example.com" required></div>
+            <div class="field"><label for="c-phone">Phone number <span class="red">*</span></label>
+              <div class="input-group">
+                <input type="text" id="c-cc" name="cc" class="cc" value="+1" aria-label="Country code" inputmode="tel" autocomplete="tel-country-code" required maxlength="4" pattern="\+[0-9]{1,3}" title="A country code like +1">
+                <input type="tel" id="c-phone" name="phone" placeholder="(123)-456-7890" required pattern="\([0-9]{3}\)-[0-9]{3}-[0-9]{4}" title="Enter 10 digits, like (123)-456-7890">
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="panel">
+            <legend><h3><span style="font-size: 16px; font-weight: 400; color: var(--gray);">02</span> &nbsp;How would you like your order?</h3></legend>
+            <div class="chips">
+              <input type="radio" id="f-pickup" name="fulfil" value="pickup" checked class="chip-input">
+              <label for="f-pickup" class="chip">Pickup</label>
+              <input type="radio" id="f-delivery" name="fulfil" value="delivery" class="chip-input">
+              <label for="f-delivery" class="chip">Delivery</label>
+            </div>
+            <div class="stack" id="pickup-box" style="gap: 8px; padding: 18px; background: var(--off-white);"><strong style="font-size: 16px;">Pickup at The Hub</strong><p>On the Trevecca campus · 333 Murfreesboro Pike, Nashville, TN 37210</p><p class="small">Just down the stairs (or the elevator) from Jernigan Student Center.</p></div>
+            <div class="stack" id="delivery-field" hidden>
+              <div class="field">
+                <label for="c-location">Delivery spot on campus <span class="red">*</span></label>
+                <select id="c-location" name="location">
+                  <option value="">Choose a hall, apartment or building</option>
+                  <optgroup label="Residence halls">
+                  <option value="Benson Hall" data-meet="lobby">Benson Hall</option>
+                  <option value="Georgia Hall" data-meet="entrance">Georgia Hall</option>
+                  <option value="Johnson Hall" data-meet="entrance">Johnson Hall</option>
+                  <option value="Tennessee Hall" data-meet="entrance">Tennessee Hall</option>
+                  <option value="Wise Hall" data-meet="entrance">Wise Hall</option>
+                  </optgroup>
+                  <optgroup label="Apartments">
+                  <option value="University Commons (UC)" data-meet="lobby">University Commons (UC)</option>
+                  <option value="Bush Apartments" data-meet="entrance">Bush Apartments</option>
+                  <option value="Redford and Shingler Apartments" data-meet="entrance">Redford and Shingler Apartments</option>
+                  <option value="University Terrace Apartments" data-meet="entrance">University Terrace Apartments</option>
+                  </optgroup>
+                  <optgroup label="Campus buildings">
+                  <option value="Adams Building" data-meet="entrance">Adams Building</option>
+                  <option value="Arts Annex" data-meet="entrance">Arts Annex</option>
+                  <option value="Boone Business Building: main entrance" data-meet="entrance" data-spot="the main entrance of the Boone Business Building">Boone Business Building: main entrance</option>
+                  <option value="Boone Business Building: convocation center doors" data-meet="entrance" data-spot="the convocation center doors at the Boone Business Building">Boone Business Building: convocation center doors</option>
+                  <option value="Bud Robinson Hall" data-meet="entrance">Bud Robinson Hall</option>
+                  <option value="Greathouse Science Building" data-meet="entrance">Greathouse Science Building</option>
+                  <option value="Hardy Alumni Center" data-meet="entrance">Hardy Alumni Center</option>
+                  <option value="Jackson Center for Music and Worship Arts" data-meet="entrance">Jackson Center for Music and Worship Arts</option>
+                  <option value="Jernigan Student Center" data-meet="entrance" data-advice="walk">Jernigan Student Center</option>
+                  <option value="Mackey Building" data-meet="entrance">Mackey Building</option>
+                  <option value="Martin Building" data-meet="entrance">Martin Building</option>
+                  <option value="McClurkan Hall" data-meet="entrance">McClurkan Hall</option>
+                  <option value="Moore Physical Education Center: main entrance" data-meet="entrance" data-spot="the main entrance of the Moore Physical Education Center">Moore Physical Education Center: main entrance</option>
+                  <option value="Moore Physical Education Center: Wellness Center door" data-meet="entrance" data-spot="the Wellness Center door at the Moore Physical Education Center">Moore Physical Education Center: Wellness Center door</option>
+                  <option value="Smith House" data-meet="entrance">Smith House</option>
+                  <option value="Tarter Student Activity Building" data-meet="entrance">Tarter Student Activity Building</option>
+                  <option value="Tidwell Faculty Center" data-meet="entrance">Tidwell Faculty Center</option>
+                  <option value="Waggoner Library: by the main entrance" data-meet="entrance" data-spot="the main entrance of Waggoner Library">Waggoner Library: by the main entrance</option>
+                  <option value="Waggoner Library: by Admissions" data-meet="entrance" data-spot="the Admissions side of Waggoner Library">Waggoner Library: by Admissions</option>
+                  <option value="Wakefield Fine Arts Building" data-meet="entrance">Wakefield Fine Arts Building</option>
+                  </optgroup>
+                </select>
+              </div>
+              <div class="alert alert-warning mb-0" role="alert" id="walk-advice" hidden>
+                <strong>Short walk!</strong> Jernigan Student Center is just up the stairs (or the elevator) from The Hub, so we'd recommend picking up your order instead.
+                <div class="mt-2"><button type="button" class="btn secondary" id="switch-pickup">Switch to pickup</button></div>
+              </div>
+              <div class="note" id="meet-info" hidden><strong id="meet-title"></strong><p id="meet-text"></p></div>
+              <label class="check"><input type="checkbox" id="c-meet" name="meet"> I'll meet my driver there with my order confirmation on my phone. If I'm not there within 5 minutes, my food is left nearby and the driver heads back to The Hub.</label>
+            </div>
+            <div class="field">
+              <label for="c-time"><span id="time-label">Pickup time</span> <span class="red">*</span></label>
+              <select id="c-time" name="time" required>
+                <option value="">Choose an available pickup time</option>
+                <option value="asap">As soon as possible</option>
+                <option value="30">In 30 minutes</option>
+                <option value="60">In 1 hour</option>
+              </select>
+            </div>
+          </fieldset>
+
+          <fieldset class="panel">
+            <legend><h3><span style="font-size: 16px; font-weight: 400; color: var(--gray);">03</span> &nbsp;Payment</h3></legend>
+            <p class="note">Demo checkout: no real payment is processed.</p>
+            <div class="wallets" role="group" aria-label="Other ways to pay">
+              <button type="button" class="btn wallet paypal" data-pay="PayPal">Pay with PayPal</button>
+              <button type="button" class="btn wallet applepay" data-pay="Apple Pay">Pay with Apple Pay</button>
+            </div>
+            <div class="alert alert-info mb-0" role="status" id="pay-demo" hidden></div>
+            <p class="small or-line">or pay by card</p>
+            <div class="field"><label for="c-card-name">Name on card<span class="red">*</span></label><input type="text" id="c-card-name" name="cardname" placeholder="Cardholder name" required></div>
+            <div class="field"><label for="c-card">Card number <span class="red">*</span></label><input type="text" id="c-card" name="card" placeholder="1234 5678 1234 5678" inputmode="numeric" autocomplete="cc-number" required pattern="[0-9 ]{12,19}" title="Enter 12 to 19 digits"></div>
+            <div class="field-row">
+              <div class="field"><label for="c-exp">Expiry date <span class="red">*</span></label><input type="text" id="c-exp" name="exp" placeholder="MM / YY" inputmode="numeric" autocomplete="cc-exp" required pattern="[0-9]{2} ?/ ?[0-9]{2}" title="Use the format MM / YY"></div>
+              <div class="field"><label for="c-cvc">Security code <span class="red">*</span></label><input type="text" id="c-cvc" name="cvc" placeholder="CVC" inputmode="numeric" autocomplete="cc-csc" required pattern="[0-9]{3,4}" title="3 or 4 digits" maxlength="4"></div>
+            </div>
+          </fieldset>
+
+          <div class="stack">
+            <label class="check" style="font-size: 14px;"><input type="checkbox" name="agree" required> I have reviewed the order and agree to the <a href="#termsModal" data-bs-toggle="modal" data-bs-target="#termsModal">ordering terms and privacy policy</a>.</label>
+            <div class="alert alert-warning" role="alert" id="empty-note" hidden>Your order is empty. <a class="alert-link" href="menu.html">Go back to the menu</a> and add something first.</div>
+            <button class="btn primary full" type="submit" id="place-btn">Place order · $0.00 →</button>
+          </div>
+        </form>
+
+        <aside class="side">
+          <div class="panel" style="gap: 22px; padding: 24px;">
+            <div class="line"><h3>Order review</h3><p id="review-count">0 items</p></div>
+            <div class="stack" id="review-lines"></div>
+            <div class="totals">
+              <div class="line"><span>Subtotal</span><span id="review-sub">$0.00</span></div>
+              <div class="line"><span>Tax (9.25%)</span><span id="review-tax">$0.00</span></div>
+              <div class="line total"><span>Total</span><span id="review-total">$0.00</span></div>
+            </div>
+          </div>
+          <p><a href="menu.html#cart">← Return to menu and edit order</a></p>
+        </aside>
+      </div>
+    </div>
+  </main>
+  <footer class="site">
+    <p class="fh logo a1">The Hub</p>
+    <address class="fi b1">
+      <strong>Trevecca Nazarene University</strong>
+      <span>333 Murfreesboro Pike<br>Nashville, TN 37210</span>
+      <span>(555) 123-4567</span>
+      <span>hello@thehub.example</span>
+    </address>
+    <h2 class="fh a2">Explore The Hub</h2>
+    <nav class="fi b2" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu / Order</a>
+      <a href="services.html">Services</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <h2 class="fh a3">Plan your visit</h2>
+    <div class="fi b3">
+      <span>Mon–Sat 8am–9pm</span>
+      <span>Sun 10am–6pm</span>
+      <a href="contact.html">Contact / Visit →</a>
+    </div>
+  </footer>
+
+  <!-- Bootstrap Modal: opened by the "terms" link (data-bs-toggle / data-bs-target) -->
+  <div class="modal fade" id="termsModal" tabindex="-1" aria-labelledby="termsModalLabel">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="termsModalLabel">Ordering terms and privacy policy</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <h3 class="fs-6">Ordering terms</h3>
+          <p class="mb-3">Sample text for this class project. Orders are prepared fresh, so pickup and delivery times are estimates. Prices include no tip and tax is added at checkout.</p>
+          <h3 class="fs-6">Privacy policy</h3>
+          <p class="mb-0">Sample text for this class project. The Hub only uses your name, email and phone number to answer your message or prepare your order, and never shares them.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="images/images.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
